@@ -34,7 +34,7 @@
     const text = value.trim();
     if (!text) return null;
     if (text.startsWith('https://') || text.startsWith('http://')) return text;
-    if (/^[a-z0-9.-]+\\.[a-z]{2,}(?:[/:?#]|$)/i.test(text)) return `https://${text}`;
+    try { const candidate = new URL(`https://${text}`); if (candidate.hostname.includes('.')) return candidate.href; } catch {}
     return `https://www.google.com/search?q=${encodeURIComponent(text)}`;
   };
   const navigate = (value) => {

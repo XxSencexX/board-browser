@@ -33,8 +33,8 @@
   const normalize = (value) => {
     const text = value.trim();
     if (!text) return null;
-    if (/^https?:\\/\\//i.test(text)) return text;
-    if (/^[\\w-]+\\.[\\w.-]{2,}(?:[/:?#]|$)/.test(text)) return `https://${text}`;
+    if (text.startsWith('https://') || text.startsWith('http://')) return text;
+    if (/^[a-z0-9.-]+\\.[a-z]{2,}(?:[/:?#]|$)/i.test(text)) return `https://${text}`;
     return `https://www.google.com/search?q=${encodeURIComponent(text)}`;
   };
   const navigate = (value) => {
